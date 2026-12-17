@@ -19,16 +19,32 @@ def clean_text(element):
 
     paragraphs = element.find_all(["p", "li"])
 
-    text = "\n".join(
-        p.get_text(" ", strip=True)
-        for p in paragraphs
-        if p.get_text(strip=True)
-    )
+    lines = []
+    for p in paragraphs:
+        line = p.get_text(" ", strip=True)
+        if line.startswith("The President of the ECB will comment"):
+            break      # everything after this is footer
+        if not line or line.startswith(("Share", "PRESS RELEASE",
+                                        "For release at", "Implementation Note")):
+            continue   # skip just this line
+        lines.append(line)
+
+    text = "\n".join(lines)
 
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text)
 
     return text.strip()
+
+from datetime import datetime
+
+def normalise_date(value):
+    for fmt in ("%B %d, %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(value, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass   # try the next format
+    raise ValueError(f"Unknown date: {value}")
 
 
 def scrape_federal_reserve(url):
@@ -36,6 +52,7 @@ def scrape_federal_reserve(url):
         url, headers=HEADERS, timeout=20
     )
     response.raise_for_status()
+    response.encoding = "utf-8"
 
     soup = BeautifulSoup(response.text, "lxml")
 
@@ -52,7 +69,7 @@ def scrape_federal_reserve(url):
 
     return {
         "title": title.get_text(strip=True),
-        "date": date.strip() if date else None,
+        "date": normalise_date(date.strip()) if date else None,
         "bank": "Federal Reserve",
         "text": clean_text(article),
         "url": url
@@ -64,6 +81,7 @@ def scrape_ecb(url):
         url, headers=HEADERS, timeout=20
     )
     response.raise_for_status()
+    response.encoding = "utf-8"
 
     soup = BeautifulSoup(response.text, "lxml")
 
@@ -89,7 +107,7 @@ def scrape_ecb(url):
 
     return {
         "title": title.get_text(strip=True),
-        "date": date,
+        "date": normalise_date(date) if date else None,
         "bank": "European Central Bank",
         "text": clean_text(article),
         "url": url
