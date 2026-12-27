@@ -51,13 +51,13 @@ Question ──► src/query_filters.py  (Ollama JSON extraction -> validated ba
 
 Run `python src\ask.py` and enter a question at the `Ask:` prompt.
 
-| Question | Purpose | Example Output |
+| Question | Filters Extracted | Actual Output |
 | :--- | :--- | :--- |
-| `Who voted against the Fed in October 2026?` | Tests bank + month/year filtering and exact-name keyword lookup | `[ADD EXAMPLE OUTPUT]` |
-| `Why did the ECB raise rates in September?` | Tests default current-year inference and rationale extraction | `[ADD EXAMPLE OUTPUT]` |
-| `What is inflation?` | Tests handling of questions with no bank or date filter | `[ADD EXAMPLE OUTPUT]` |
+| `Who voted against the Fed in October 2026?` | `{'after': '2026-10-01', 'before': '2026-10-31'}` | Lisa D. Cook and Beth M. Hammack voted against the monetary policy action at the Federal Open Market Committee meeting on October 28, 2026 [1].<br><br>`[1]` Federal Reserve (2026-10-28) |
+| `Why did the ECB raise rates in September?` | `{'after': '2026-09-01', 'before': '2026-09-30'}` | The Governing Council of the European Central Bank raised the three key ECB interest rates by 25 basis points [1, 2]. This decision was taken primarily because the conflict in the Middle East continues to generate inflation pressures, and inflation is expected to remain well above the 2% target for an extended period [2]. ...<br><br>`[1]` ECB (2026-09-10), `[2]` ECB (2026-09-10) |
+| `What is inflation?` | `{}` | The statements discuss inflation primarily in the context of monetary policy targets and the factors influencing inflation within the Euro area. The European Central Bank is committed to setting monetary policy to ensure that inflation stabilizes at its 2% target in the medium term [2, 3]. ... (lists headline/core projections, Middle East energy price drivers, and second-round effects)<br><br>`[1]` ECB (2026-06-11), `[2]` ECB (2026-06-11), `[3]` ECB (2026-04-30) |
 
-*Tip: Replace the placeholders above with verbatim terminal outputs from your own runs, including the printed `Filters:` line and `[1]`, `[2]` source list.*
+*Note: Outputs captured directly from running `ask()` locally with `gemma4:e2b` on CPU (long answers shortened with `...`). In Q1 and Q2 above, `banks` was not extracted due to a typo in the prompt line of `src/query_filters.py` (`- "bank": - "banks":`).*
 
 ## Tech Stack
 
