@@ -8,5 +8,105 @@
   {"question": "What inflation did ECB staff project for 2027 in September 2026?", "bank": "European Central Bank", "date": "2026-09-10"},
   {"question": "When did the ECB's June 2026 rate hike take effect?", "bank": "European Central Bank", "date": "2026-06-11"},
   {"question": "Which ECB meeting projected 3.0% inflation in 2026 and 2.3% in 2027?", "bank": "European Central Bank", "date": "2026-06-11"},
-  {"question": "Why did the ECB keep rates unchanged in October 2026?", "bank": "European Central Bank", "date": "2026-10-29"}
+  {"question": "Why did the ECB keep rates unchanged in October 2026?", "bank": "European Central Bank", "date": "2026-10-29"},
+  {
+    "question": "Why did the Federal Reserve raise the federal funds rate in December 2026, and what inflation target was it aiming to achieve?",
+    "bank": "Federal Reserve",
+    "date": "2026-12-09"
+  },
+  {
+    "question": "What were the Federal Reserve's assessments of economic activity, employment, and inflation in its December 2026 monetary policy statement?",
+    "bank": "Federal Reserve",
+    "date": "2026-12-09"
+  },
+  {
+    "question": "Why did the Federal Reserve maintain the federal funds rate in October 2026 despite elevated inflation?",
+    "bank": "Federal Reserve",
+    "date": "2026-10-28"
+  },
+  {
+    "question": "Which FOMC members dissented from the October 2026 monetary policy decision, and what alternative action did they prefer?",
+    "bank": "Federal Reserve",
+    "date": "2026-10-28"
+  },
+  {
+    "question": "By how much did the Federal Reserve increase the federal funds rate in September 2026, and what was the resulting target range?",
+    "bank": "Federal Reserve",
+    "date": "2026-09-16"
+  },
+  {
+    "question": "What economic conditions and inflation concerns influenced the Federal Reserve's September 2026 decision to raise interest rates?",
+    "bank": "Federal Reserve",
+    "date": "2026-09-16"
+  },
+  {
+    "question": "Why did the Federal Reserve maintain interest rates in July 2026 despite concerns about persistent inflation?",
+    "bank": "Federal Reserve",
+    "date": "2026-07-29"
+  },
+  {
+    "question": "How did supply shocks and rising energy prices contribute to inflation concerns in the Federal Reserve's July 2026 statement?",
+    "bank": "Federal Reserve",
+    "date": "2026-07-29"
+  },
+  {
+    "question": "What factors influenced the Federal Reserve's decision to maintain the federal funds rate in June 2026?",
+    "bank": "Federal Reserve",
+    "date": "2026-06-17"
+  },
+  {
+    "question": "How did geopolitical uncertainty and energy-related supply shocks affect the Federal Reserve's economic outlook in June 2026?",
+    "bank": "Federal Reserve",
+    "date": "2026-06-17"
+  },
+  {
+    "question": "Why did the European Central Bank keep its three key interest rates unchanged in October 2026 despite rising energy prices?",
+    "bank": "European Central Bank",
+    "date": "2026-10-29"
+  },
+  {
+    "question": "How did the ECB assess the potential impact of the prolonged energy price shock on inflation and economic growth in October 2026?",
+    "bank": "European Central Bank",
+    "date": "2026-10-29"
+  },
+  {
+    "question": "Why did the European Central Bank increase its three key interest rates by 25 basis points in September 2026?",
+    "bank": "European Central Bank",
+    "date": "2026-09-10"
+  },
+  {
+    "question": "What were the ECB's projected inflation and economic growth rates for 2026, 2027, and 2028 in its September 2026 monetary policy assessment?",
+    "bank": "European Central Bank",
+    "date": "2026-09-10"
+  },
+  {
+    "question": "Why did the European Central Bank decide to keep interest rates unchanged in July 2026 despite ongoing energy price uncertainty?",
+    "bank": "European Central Bank",
+    "date": "2026-07-23"
+  },
+  {
+    "question": "What factors did the ECB consider when deciding to follow a data-dependent and meeting-by-meeting approach to monetary policy in July 2026?",
+    "bank": "European Central Bank",
+    "date": "2026-07-23"
+  },
+  {
+    "question": "Why did the European Central Bank increase its key interest rates by 25 basis points in June 2026?",
+    "bank": "European Central Bank",
+    "date": "2026-06-11"
+  },
+  {
+    "question": "What were the ECB's June 2026 projections for headline inflation, core inflation, and economic growth through 2028?",
+    "bank": "European Central Bank",
+    "date": "2026-06-11"
+  },
+  {
+    "question": "Why did the European Central Bank maintain its three key interest rates in April 2026 despite increasing risks to inflation and economic growth?",
+    "bank": "European Central Bank",
+    "date": "2026-04-30"
+  },
+  {
+    "question": "How did the conflict in the Middle East and rising energy prices influence the ECB's inflation and economic growth outlook in April 2026?",
+    "bank": "European Central Bank",
+    "date": "2026-04-30"
+  }
 ]

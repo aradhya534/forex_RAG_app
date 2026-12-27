@@ -19,8 +19,8 @@ collection = chromadb.PersistentClient(
 
 def tokenize(text):
     return re.findall(r"\w+", text.lower().replace("\xa0", " "))
-    
-bm25 = BM25Okapi([tokenize(c["text"])for c in chunks])
+
+bm25 = BM25Okapi([tokenize(f"{c['bank']} statement, {c['date']} "+ c["text"])for c in chunks])
 
 def build_filter(bank, after, before):
     conditions = []
