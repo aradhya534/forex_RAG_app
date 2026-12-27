@@ -1,0 +1,12 @@
+[
+  {"question": "Who voted against the Fed decision in October 2026?", "bank": "Federal Reserve", "date": "2026-10-28"},
+  {"question": "Which Fed meeting in 2026 had three dissenters?", "bank": "Federal Reserve", "date": "2026-07-29"},
+  {"question": "What federal funds target range did the Fed set in December 2026?", "bank": "Federal Reserve", "date": "2026-12-09"},
+  {"question": "Which Fed meeting had a 10-2 vote?", "bank": "Federal Reserve", "date": "2026-10-28"},
+  {"question": "Did the Fed raise rates in September 2026?", "bank": "Federal Reserve", "date": "2026-09-16"},
+  {"question": "Which ECB meeting left rates unchanged at 2.00% on the deposit facility?", "bank": "European Central Bank", "date": "2026-04-30"},
+  {"question": "What inflation did ECB staff project for 2027 in September 2026?", "bank": "European Central Bank", "date": "2026-09-10"},
+  {"question": "When did the ECB's June 2026 rate hike take effect?", "bank": "European Central Bank", "date": "2026-06-11"},
+  {"question": "Which ECB meeting projected 3.0% inflation in 2026 and 2.3% in 2027?", "bank": "European Central Bank", "date": "2026-06-11"},
+  {"question": "Why did the ECB keep rates unchanged in October 2026?", "bank": "European Central Bank", "date": "2026-10-29"}
+]

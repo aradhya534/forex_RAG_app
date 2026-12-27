@@ -8,7 +8,7 @@ BANKS = {"Federal Reserve", "European Central Bank"}
 
 PROMPT = """Extract search filters from the user's question. Today is {today}.
 Return JSON with exactly these keys:
-- "bank": - "banks": a list containing "Federal Reserve" and/or "European Central Bank"
+- "banks": a list containing "Federal Reserve" and/or "European Central Bank"
   (both when the question compares them or mentions both), or [] if none is mentioned
 - "year": 4-digit year as a number, or null
 - "month": month number 1-12, or null
