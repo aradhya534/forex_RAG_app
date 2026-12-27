@@ -30,6 +30,7 @@ def clean_text(element):
         lines.append(line)
 
     text = "\n".join(lines)
+    text = text.replace("\xa0", " ")
 
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text)

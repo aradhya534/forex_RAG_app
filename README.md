@@ -1,0 +1,142 @@
+# Central Bank RAG Assistant
+
+A local retrieval-augmented generation (RAG) app that answers questions about US Federal Reserve (FOMC) and European Central Bank (ECB) monetary policy statements with inline source citations.
+
+[ADD SCREENSHOT]
+
+## What It Does
+
+This project is a foundation for a forex research tool. It explains what official central bank policy statements say and gives **no** trading or investment advice.
+
+- **Local end-to-end pipeline:** Runs embeddings and LLM inference locally without external API keys.
+- **Data covered:** 5 FOMC statements (June–Dec 2026) and 5 ECB monetary policy decisions (Apr–Oct 2026), scraped from official central bank websites.
+- **Hybrid search:** Combines semantic vector search and BM25 keyword search using reciprocal rank fusion (RRF).
+- **Grounded answers:** Extracts bank/date filters from the question, cites retrieved passages as `[1]`, `[2]`, and instructs the model to say it does not know when the sources do not contain the answer.
+
+## Architecture
+
+```text
+data/urls.txt
+     │
+     ▼
+src/collect.py        (requests + BeautifulSoup: fix encoding, strip clutter, YYYY-MM-DD dates)
+     │
+     ▼
+data/raw_data.json
+     │
+     ▼
+src/chunk.py          (paragraph groups ~200 words + bank, date, URL metadata)
+     │
+     ▼
+data/chunks.jsonl ──► src/make_vectors.py  (Qwen3-Embedding-0.6B via sentence-transformers)
+     │                        │
+     │                        ▼
+     │                 data/vectors.npy
+     │                        │
+     └──────────┬─────────────┘
+                ▼
+          src/index.py        (persistent ChromaDB store at data/chroma)
+                │
+                ▼
+Question ──► src/query_filters.py  (Ollama JSON extraction -> Python validation & date range)
+                │
+                ▼
+          src/search.py       (ChromaDB semantic + BM25 keyword -> reciprocal rank fusion)
+                │
+                ▼
+          src/ask.py          (Ollama gemma4:e2b -> cited answer [1], [2] + source URLs)
+```
+
+## Example Questions
+
+Run `python src\ask.py` and enter a question at the `Ask:` prompt.
+
+| Question | Purpose | Example Output |
+| :--- | :--- | :--- |
+| `Who voted against the Fed in October 2026?` | Tests bank + month/year filtering and exact-name keyword lookup | `[ADD EXAMPLE OUTPUT]` |
+| `Why did the ECB raise rates in September?` | Tests default current-year inference and rationale extraction | `[ADD EXAMPLE OUTPUT]` |
+| `What is inflation?` | Tests handling of questions with no bank or date filter | `[ADD EXAMPLE OUTPUT]` |
+
+*Tip: Replace the placeholders above with verbatim terminal outputs from your own runs, including the printed `Filters:` line and `[1]`, `[2]` source list.*
+
+## Tech Stack
+
+- **Language:** Python
+- **Scraping & Cleaning:** `requests`, `beautifulsoup4` (`lxml`)
+- **Embeddings:** `sentence-transformers` with `Qwen/Qwen3-Embedding-0.6B`
+- **Vector Store:** ChromaDB (persistent local client, cosine distance)
+- **Keyword Search:** `rank_bm25` (`BM25Okapi`)
+- **Local LLM:** Ollama (`gemma4:e2b`)
+
+## Setup (Windows PowerShell)
+
+1. **Create and activate a virtual environment**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+2. **Install Python dependencies**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. **Install Ollama and pull the model**
+   Install Ollama from [ollama.com](https://ollama.com/), then run:
+   ```powershell
+   ollama pull gemma4:e2b
+   ```
+
+4. **Prepare URLs and run the pipeline in order**
+   Because `data/` is gitignored, ensure `data\urls.txt` lists the FOMC and ECB statement URLs (one per line), then run:
+   ```powershell
+   python src\collect.py
+   python src\chunk.py
+   python src\make_vectors.py
+   python src\index.py
+   python src\ask.py
+   ```
+
+## Project Structure
+
+```text
+forex_RAG_app/
+├── data/                    # Gitignored local data artifacts
+│   ├── urls.txt             # Official FOMC & ECB press release URLs
+│   ├── raw_data.json        # Cleaned statements (output of collect.py)
+│   ├── chunks.jsonl         # Chunked text + metadata (output of chunk.py)
+│   ├── vectors.npy          # Precomputed embeddings (output of make_vectors.py)
+│   └── chroma/              # Persistent ChromaDB index (output of index.py)
+├── src/
+│   ├── collect.py           # Scraper for Fed and ECB statements
+│   ├── chunk.py             # Paragraph chunker (~200 words/chunk)
+│   ├── make_vectors.py      # Generates normalized Qwen3 embeddings
+│   ├── index.py             # Upserts chunks and vectors into ChromaDB
+│   ├── query_filters.py     # LLM filter extraction + Python validation
+│   ├── search.py            # Hybrid semantic + BM25 search with RRF
+│   └── ask.py               # Interactive CLI Q&A with Ollama citations
+├── requirements.txt
+└── README.md
+```
+
+## Known Limitations
+
+- **Small dataset:** Only 10 documents are currently indexed (5 FOMC, 5 ECB).
+- **Small local model:** `gemma4:e2b` can occasionally cite the wrong source number or blend details across sources when filters are missing or broad.
+- **No multi-bank comparison filtering yet:** `src/query_filters.py` currently validates a single `bank` value (`"Federal Reserve"` or `"European Central Bank"`), so cross-bank comparison questions need multi-bank filtering.
+- **CPU-only inference:** Ollama calls are explicitly run with `num_gpu=0` because GPU inference crashed on my machine, so responses are slower than GPU-accelerated setups.
+
+## Roadmap
+
+- [ ] Build an evaluation set comparing retrieval hit-rate (hybrid vs. semantic-only)
+- [ ] Add multi-bank filtering for comparison questions
+- [ ] Expose a FastAPI endpoint
+- [ ] Add a Streamlit UI
+- [ ] Add unit and integration tests with `pytest`
+- [ ] Containerize with Docker
+- [ ] Set up GitHub Actions CI
+- [ ] Add a EUR/USD price lookup tool linked to my separate forex project
+
+## Disclaimer
+
+This project is for educational and research purposes only. It summarizes publicly available central bank statements and does **not** constitute financial, trading, or investment advice.
