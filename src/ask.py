@@ -11,12 +11,16 @@ Explain what the statements say. Never give trading or investment advice."""
 
 
 def ask(question, **filters):
-    if not filters:
-        filters = extract_filters(question)
+
+    filters = extract_filters(question)
     print("Filters:", filters)
 
-    sources = search(question, **filters)
-    if not sources and filters:
+    banks = filters.pop("banks", None) or [None]
+    sources = []
+    for bank in banks:
+        sources += search(question, k=3, bank=bank, **filters)
+
+    if not sources:
         sources = search(question)
     
     context = "\n\n".join(

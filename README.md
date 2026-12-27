@@ -11,7 +11,7 @@ This project is a foundation for a forex research tool. It explains what officia
 - **Local end-to-end pipeline:** Runs embeddings and LLM inference locally without external API keys.
 - **Data covered:** 5 FOMC statements (June–Dec 2026) and 5 ECB monetary policy decisions (Apr–Oct 2026), scraped from official central bank websites.
 - **Hybrid search:** Combines semantic vector search and BM25 keyword search using reciprocal rank fusion (RRF).
-- **Grounded answers:** Extracts bank/date filters from the question, cites retrieved passages as `[1]`, `[2]`, and instructs the model to say it does not know when the sources do not contain the answer.
+- **Grounded answers:** Extracts a bank list and date filters from the question (searching each matched bank separately for comparisons), cites retrieved passages as `[1]`, `[2]`, and instructs the model to say it does not know when the sources do not contain the answer.
 
 ## Architecture
 
@@ -38,13 +38,13 @@ data/chunks.jsonl ──► src/make_vectors.py  (Qwen3-Embedding-0.6B via sente
           src/index.py        (persistent ChromaDB store at data/chroma)
                 │
                 ▼
-Question ──► src/query_filters.py  (Ollama JSON extraction -> Python validation & date range)
+Question ──► src/query_filters.py  (Ollama JSON extraction -> validated banks list & date range)
                 │
                 ▼
           src/search.py       (ChromaDB semantic + BM25 keyword -> reciprocal rank fusion)
                 │
                 ▼
-          src/ask.py          (Ollama gemma4:e2b -> cited answer [1], [2] + source URLs)
+          src/ask.py          (per-bank search -> Ollama gemma4:e2b -> cited answer [1], [2] + URLs)
 ```
 
 ## Example Questions
@@ -123,13 +123,12 @@ forex_RAG_app/
 
 - **Small dataset:** Only 10 documents are currently indexed (5 FOMC, 5 ECB).
 - **Small local model:** `gemma4:e2b` can occasionally cite the wrong source number or blend details across sources when filters are missing or broad.
-- **No multi-bank comparison filtering yet:** `src/query_filters.py` currently validates a single `bank` value (`"Federal Reserve"` or `"European Central Bank"`), so cross-bank comparison questions need multi-bank filtering.
+- **Comparison questions needed multi-bank filtering:** Earlier single-bank filtering missed cross-bank comparisons, so `src/query_filters.py` now extracts a `banks` list and `src/ask.py` retrieves per bank (`k=3` each); edge cases where the small model omits a bank can still occur.
 - **CPU-only inference:** Ollama calls are explicitly run with `num_gpu=0` because GPU inference crashed on my machine, so responses are slower than GPU-accelerated setups.
 
 ## Roadmap
 
 - [ ] Build an evaluation set comparing retrieval hit-rate (hybrid vs. semantic-only)
-- [ ] Add multi-bank filtering for comparison questions
 - [ ] Expose a FastAPI endpoint
 - [ ] Add a Streamlit UI
 - [ ] Add unit and integration tests with `pytest`

@@ -8,7 +8,8 @@ BANKS = {"Federal Reserve", "European Central Bank"}
 
 PROMPT = """Extract search filters from the user's question. Today is {today}.
 Return JSON with exactly these keys:
-- "bank": "Federal Reserve", "European Central Bank", or null
+- "bank": - "banks": a list containing "Federal Reserve" and/or "European Central Bank"
+  (both when the question compares them or mentions both), or [] if none is mentioned
 - "year": 4-digit year as a number, or null
 - "month": month number 1-12, or null
 
@@ -37,8 +38,11 @@ def extract_filters(question):
         return {}
 
     filters = {}
-    if raw.get("bank") in BANKS:
-        filters["bank"] = raw["bank"]
+    banks = raw.get("banks")
+    if isinstance(banks, list):
+        banks = [b for b in banks if b in BANKS]
+        if banks:
+            filters["banks"] = banks
     year, month = raw.get("year"), raw.get("month")
     if isinstance(year, int) and 2000 <= year <= 2100:
         if isinstance(month, int) and 1 <= month <= 12:
